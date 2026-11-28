@@ -141,15 +141,15 @@ function minifyJS(src, label) {
   return out;
 }
 
-const cssFiles = fs.readdirSync(path.join(root, 'web/assets'))
+const cssFiles = fs.readdirSync(path.join(root, 'assets'))
   .filter((f) => f.endsWith('.css') && !f.endsWith('.min.css'))
   .sort()
-  .map((f) => [`web/assets/${f}`, `web/assets/${f.replace(/\.css$/, '.min.css')}`]);
+  .map((f) => [`assets/${f}`, `assets/${f.replace(/\.css$/, '.min.css')}`]);
 
-const jsFiles = fs.readdirSync(path.join(root, 'web/assets'))
+const jsFiles = fs.readdirSync(path.join(root, 'assets'))
   .filter((f) => f.endsWith('.js') && !f.endsWith('.min.js'))
   .sort()
-  .map((f) => [`web/assets/${f}`, `web/assets/${f.replace(/\.js$/, '.min.js')}`]);
+  .map((f) => [`assets/${f}`, `assets/${f.replace(/\.js$/, '.min.js')}`]);
 
 for (const [srcRel, destRel] of [...cssFiles, ...jsFiles]) {
   const src = fs.readFileSync(path.join(root, srcRel), 'utf8');
