@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Signals</title>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center mb-8">Trading Signals</h1>
+
+        <!-- Current Price -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Current Price</h2>
+            <div class="text-2xl font-bold text-blue-600">
+                Loading...
+            </div>
+            <div class="text-sm text-gray-500 mt-2">
+                Source: Loading...
+            </div>
+        </div>
+
+        <!-- Signal Display -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-semibold mb-4">Latest Signal</h2>
+            <div class="space-y-4">
+                <div class="text-center">
+                    <span class="text-3xl font-bold px-4 py-2 rounded text-green-800 bg-green-100 text-red-800 bg-red-100 text-gray-800 bg-gray-100">
+                        Loading...
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="text-center">
+                        <div class="text-sm text-gray-600">Entry Price</div>
+                        <div class="text-xl font-semibold">$--</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-sm text-gray-600">Take Profit</div>
+                        <div class="text-xl font-semibold text-green-600">$--</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-sm text-gray-600">Stop Loss</div>
+                        <div class="text-xl font-semibold text-red-600">$--</div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <div class="text-sm text-gray-600">Signal Strength</div>
+                    <div class="text-lg font-semibold">--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

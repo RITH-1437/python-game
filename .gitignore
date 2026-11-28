@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / build
+node_modules/
+dist/
+build/
+
+# Local game state & junk
+save_data.json
+=*
+
+# Secrets: never commit
+.env
+.env.*
+!.env*.example
+*.pem
+*.key

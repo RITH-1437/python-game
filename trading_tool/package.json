@@ -1,0 +1,22 @@
+{
+  "name": "trading_tool",
+  "version": "1.0.0",
+  "description": "A modern desktop application for cryptocurrency trading with real-time charts, technical indicators, and intelligent signal generation.",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "build-css": "tailwindcss -i ./src/styles.css -o ./static/styles.css",
+    "dev": "tsc --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "autoprefixer": "^10.4.27",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3"
+  }
+}
