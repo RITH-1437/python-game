@@ -35,5 +35,5 @@ A crypto market analysis tool (Python + ccxt/pandas backend, Tailwind UI). See [
 ## Requirements
 
 ```bash
-pip install pygame
+pip install pygame-ce rich
 ```

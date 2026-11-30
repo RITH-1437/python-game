@@ -220,6 +220,7 @@
     a: 'left', d: 'right', w: 'up', s: 'down',
   };
   document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (/input|textarea|select/i.test(document.activeElement?.tagName)) return;
     const dir = KEYS[e.key] || KEYS[e.key.toLowerCase?.()];
     if (dir) { e.preventDefault(); move(dir); }

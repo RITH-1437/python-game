@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Zero-dependency CSS/JS minifier for TodoApp.
+// Zero-dependency CSS/JS minifier for 2048 Web.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';

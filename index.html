@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>2048 · RithHub Games</title>
   <meta name="description" content="Play 2048 in your browser — keyboard, swipe or on-screen controls, undo, and a local leaderboard." />
   <meta name="color-scheme" content="light dark" />
@@ -66,7 +66,7 @@
           <div class="board" id="board" role="grid" aria-label="4 by 4 game board">
             <div class="board__cells" aria-hidden="true"></div>
             <div class="board__tiles" id="tiles"></div>
-            <div class="overlay" id="overlay" hidden>
+            <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
               <div class="overlay__card">
                 <h2 id="overlay-title">You win!</h2>
                 <p id="overlay-text">You reached 2048.</p>

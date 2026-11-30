@@ -119,7 +119,7 @@ def get_signal():
 
     except Exception as e:
         print(f"Error in /api/signal: {e}")
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"error": "Internal server error"}), 500
 
 
 @app.route("/api/price")
@@ -158,7 +158,7 @@ def get_price():
             return jsonify({"error": "Price not available"}), 500
     except Exception as e:
         print(f"Error in /api/price: {e}")
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"error": "Internal server error"}), 500
 
 
 @app.route("/api/symbol", methods=["POST"])
@@ -178,7 +178,7 @@ def set_symbol():
         return jsonify({"symbol": current_symbol})
     except Exception as e:
         print(f"Error in /api/symbol: {e}")
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"error": "Internal server error"}), 500
 
 
 @app.route("/")
@@ -277,4 +277,7 @@ def index():
 
 if __name__ == "__main__":
     initialize_components()
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", "5000"))
+    debug = os.environ.get("FLASK_DEBUG", "").lower() in ("1", "true")
+    app.run(debug=debug, host=host, port=port)
