@@ -5,50 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trading Signals</title>
 </head>
-<body class="bg-gray-100 min-h-screen">
-    <div class="container mx-auto px-4 py-8">
-        <h1 class="text-3xl font-bold text-center mb-8">Trading Signals</h1>
+<body class="bg-gray-100 text-gray-900 min-h-screen antialiased">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-blue-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">
+        Skip to signals
+    </a>
+    <main id="main-content" tabindex="-1" class="container mx-auto max-w-4xl px-4 py-8">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold tracking-tight text-gray-900">Trading Signals</h1>
+        </header>
 
         <!-- Current Price -->
-        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-            <h2 class="text-xl font-semibold mb-4">Current Price</h2>
-            <div class="text-2xl font-bold text-blue-600">
+        <section aria-labelledby="current-price-heading" class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
+            <h2 id="current-price-heading" class="text-xl font-semibold text-gray-900 mb-3">Current Price</h2>
+            <div class="text-2xl font-bold text-blue-700" aria-live="polite">
                 Loading...
             </div>
-            <div class="text-sm text-gray-500 mt-2">
+            <div class="text-sm text-gray-600 mt-2">
                 Source: Loading...
             </div>
-        </div>
+        </section>
 
         <!-- Signal Display -->
-        <div class="bg-white rounded-lg shadow-md p-6">
-            <h2 class="text-xl font-semibold mb-4">Latest Signal</h2>
-            <div class="space-y-4">
+        <section aria-labelledby="latest-signal-heading" class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+            <h2 id="latest-signal-heading" class="text-xl font-semibold text-gray-900 mb-4">Latest Signal</h2>
+            <div class="space-y-5">
                 <div class="text-center">
-                    <span class="text-3xl font-bold px-4 py-2 rounded text-green-800 bg-green-100 text-red-800 bg-red-100 text-gray-800 bg-gray-100">
+                    <span class="inline-block text-2xl sm:text-3xl font-bold px-4 py-2 rounded-lg text-gray-800 bg-gray-100" aria-live="polite">
                         Loading...
                     </span>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="text-center">
-                        <div class="text-sm text-gray-600">Entry Price</div>
-                        <div class="text-xl font-semibold">$--</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="rounded-lg bg-gray-50 p-4 text-center border border-gray-100">
+                        <div class="text-sm font-medium text-gray-600">Entry Price</div>
+                        <div class="text-xl font-semibold text-gray-900 mt-1">$--</div>
                     </div>
-                    <div class="text-center">
-                        <div class="text-sm text-gray-600">Take Profit</div>
-                        <div class="text-xl font-semibold text-green-600">$--</div>
+                    <div class="rounded-lg bg-green-50 p-4 text-center border border-green-100">
+                        <div class="text-sm font-medium text-green-800">Take Profit</div>
+                        <div class="text-xl font-semibold text-green-700 mt-1">$--</div>
                     </div>
-                    <div class="text-center">
-                        <div class="text-sm text-gray-600">Stop Loss</div>
-                        <div class="text-xl font-semibold text-red-600">$--</div>
+                    <div class="rounded-lg bg-red-50 p-4 text-center border border-red-100">
+                        <div class="text-sm font-medium text-red-800">Stop Loss</div>
+                        <div class="text-xl font-semibold text-red-700 mt-1">$--</div>
                     </div>
                 </div>
-                <div class="text-center mt-4">
-                    <div class="text-sm text-gray-600">Signal Strength</div>
-                    <div class="text-lg font-semibold">--</div>
+                <div class="text-center pt-2 border-t border-gray-100">
+                    <div class="text-sm font-medium text-gray-600">Signal Strength</div>
+                    <div class="text-lg font-semibold text-gray-900 mt-1">--</div>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
+    </main>
 </body>
 </html>
