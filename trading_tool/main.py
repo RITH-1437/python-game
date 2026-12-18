@@ -3,10 +3,14 @@ Professional Trading Tool
 Main Application Entry Point
 """
 
+import os
 from server import app, initialize_components
 
 if __name__ == "__main__":
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", "5000"))
+    debug = os.environ.get("FLASK_DEBUG", "").lower() in ("1", "true")
     print("Starting Trading Signals Web Server...")
-    print("Open http://localhost:5000 in your browser")
+    print(f"Open http://{host}:{port} in your browser")
     initialize_components()
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    app.run(debug=debug, host=host, port=port)

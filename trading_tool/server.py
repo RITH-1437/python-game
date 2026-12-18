@@ -26,6 +26,15 @@ risk_manager = None
 current_symbol = MARKET_CONFIG.get("default_symbol", "BTC/USDT")
 allowed_symbols = ["BTC/USDT", "XAU/USDT"]
 _snapshot_cache = {}
+_init_lock = threading.Lock()
+
+
+def _ensure_initialized():
+    """Initialize components lazily if server.py was imported by a WSGI runner."""
+    if data_fetcher is None or signal_engine is None or risk_manager is None:
+        with _init_lock:
+            if data_fetcher is None or signal_engine is None or risk_manager is None:
+                initialize_components()
 
 
 def _get_symbol_df(symbol: str, timeframe: str = "1h", limit: int = 260):
@@ -59,6 +68,7 @@ def initialize_components():
 def get_signal():
     """Get current trading signal"""
     try:
+        _ensure_initialized()
         symbol = request.args.get("symbol", current_symbol)
         if symbol not in allowed_symbols:
             return jsonify({"error": "Invalid symbol"}), 400
@@ -126,6 +136,7 @@ def get_signal():
 def get_price():
     """Get current price"""
     try:
+        _ensure_initialized()
         symbol = request.args.get("symbol", current_symbol)
         if symbol not in allowed_symbols:
             return jsonify({"error": "Invalid symbol"}), 400
@@ -166,6 +177,7 @@ def set_symbol():
     """Switch active symbol"""
     global current_symbol
     try:
+        _ensure_initialized()
         payload = request.get_json(silent=True) or {}
         symbol = payload.get("symbol")
 
